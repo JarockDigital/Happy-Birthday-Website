@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mommy 💜</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  background: linear-gradient(180deg, #4b0082, #b57edc);
+  color:white;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* 💜 FLOATING HEARTS + ELEPHANT */
+.hearts span{
+  position:fixed;
+  bottom:-50px;
+  font-size:22px;
+  opacity:0.4;
+  animation: floatUp 10s linear infinite;
+  z-index:0;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-120vh);}
+}
+
+/* 🎁 GIFT SCREEN */
+#gift{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#2a004d;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:999;
+  cursor:pointer;
+  text-align:center;
+}
+
+/* 🎵 MUSIC BUTTON */
+#musicBtn{
+  position:fixed;
+  top:15px;
+  right:15px;
+  background:rgba(255,255,255,0.2);
+  border:none;
+  color:white;
+  padding:10px 15px;
+  border-radius:10px;
+  cursor:pointer;
+  z-index:1000;
+}
+
+/* HEADER */
+header{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  position:relative;
+  z-index:1;
+}
+
+.hero-title{
+  font-size:3rem;
+  margin-bottom:20px;
+  animation: glow 2s infinite alternate;
+}
+
+.hero-message{
+  max-width:700px;
+  font-size:1.3rem;
+  line-height:1.8;
+  background:rgba(255,255,255,0.12);
+  padding:25px;
+  border-radius:20px;
+  opacity:0;
+  animation: fadeIn 2s ease forwards;
+  animation-delay: 0.5s;
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+  padding:60px 10%;
+  position:relative;
+  z-index:1;
+}
+
+.gallery img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  border-radius:18px;
+  border:3px solid rgba(255,255,255,0.25);
+  cursor:pointer;
+  transition:0.3s;
+  opacity:0;
+  animation: imgFade 0.8s ease forwards;
+}
+
+.gallery img:hover{
+  transform:scale(1.04);
+}
+
+.gallery img:nth-child(1){ animation-delay:0.2s; }
+.gallery img:nth-child(2){ animation-delay:0.4s; }
+.gallery img:nth-child(3){ animation-delay:0.6s; }
+.gallery img:nth-child(4){ animation-delay:0.8s; }
+.gallery img:nth-child(5){ animation-delay:1s; }
+.gallery img:nth-child(6){ animation-delay:1.2s; }
+
+/* TEXT */
+.break{
+  text-align:center;
+  font-size:1.4rem;
+  padding:60px 20px;
+  font-style:italic;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:40px 20px;
+  background:rgba(0,0,0,0.25);
+}
+
+/* POPUP */
+#popup{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.8);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+
+#popup img{
+  max-width:90%;
+  max-height:80%;
+  border-radius:15px;
+}
+
+/* ELEPHANT */
+#elephant{
+  display:none;
+  text-align:center;
+  font-size:3rem;
+  margin-top:20px;
+  opacity:0.7;
+  z-index:2;
+  position:relative;
+}
+
+/* ANIMATIONS */
+@keyframes glow{
+  from{ text-shadow:0 0 10px white; }
+  to{ text-shadow:0 0 25px #ffb6ff; }
+}
+
+@keyframes fadeIn{
+  to{ opacity:1; }
+}
+
+@keyframes imgFade{
+  to{ opacity:1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 💜 HEARTS + ELEPHANT -->
+<div class="hearts">
+  <span style="left:10%;">💜</span>
+  <span style="left:25%; animation-delay:2s;">🩷</span>
+  <span style="left:40%; animation-delay:4s;">💜</span>
+  <span style="left:60%; animation-delay:1s;">🩷</span>
+  <span style="left:80%; animation-delay:3s;">💜</span>
+
+  <!-- subtle elephant -->
+  <span style="left:55%; font-size:26px; opacity:0.12; animation-delay:6s;">🐘</span>
+</div>
+
+<!-- 🎁 GIFT -->
+<div id="gift" onclick="openGift()">
+  <h1>🎁 Open Your Birthday Surprise</h1>
+  <p>Click anywhere</p>
+</div>
+
+<!-- 🎵 MUSIC -->
+<button id="musicBtn" onclick="toggleMusic()">🎵 Music</button>
+
+<audio id="song" loop preload="auto">
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<header>
+  <h1 class="hero-title">Happy Birthday Mommy 💜</h1>
+
+  <div class="hero-message">
+    Happy birthday Mommy, I love and miss you so much!<br>
+    Can’t wait to see you guys soon 🩷
+  </div>
+
+  <!-- elephant reveal -->
+  <div id="elephant">🐘</div>
+</header>
+
+<div class="gallery">
+  <img src="images/IMG_1905.jpg" onclick="openImg(this)">
+  <img src="images/IMG_1905 2.jpg" onclick="openImg(this)">
+  <img src="images/IMG_1905 3.jpg" onclick="openImg(this)">
+  <img src="images/IMG_1905 4.jpg" onclick="openImg(this)">
+  <img src="images/IMG_1905 5.jpg" onclick="openImg(this)">
+  <img src="images/IMG_1905 6.jpg" onclick="openImg(this)">
+</div>
+
+<div class="break">
+  No matter the distance… you’re always close in heart 💜
+</div>
+
+<footer>
+  Made with love 💜
+</footer>
+
+<div id="popup" onclick="closeImg()">
+  <img id="popupImg">
+</div>
+
+<script>
+
+function openGift(){
+  document.getElementById("gift").style.display = "none";
+
+  // reveal elephant
+  document.getElementById("elephant").style.display = "block";
+
+  const song = document.getElementById("song");
+  song.volume = 0;
+
+  song.play().then(() => {
+    let vol = 0;
+    let fade = setInterval(() => {
+      if(vol < 0.6){
+        vol += 0.05;
+        song.volume = vol;
+      } else {
+        clearInterval(fade);
+      }
+    }, 150);
+  }).catch(err => {
+    console.log("Music blocked:", err);
+  });
+}
+
+function toggleMusic(){
+  const song = document.getElementById("song");
+
+  if(song.paused){
+    song.play();
+    document.getElementById("musicBtn").innerText = "⏸ Pause Music";
+  } else {
+    song.pause();
+    document.getElementById("musicBtn").innerText = "🎵 Play Music";
+  }
+}
+
+function openImg(img){
+  document.getElementById("popup").style.display="flex";
+  document.getElementById("popupImg").src = img.src;
+}
+
+function closeImg(){
+  document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
